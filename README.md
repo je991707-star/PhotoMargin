@@ -6,8 +6,6 @@ PhotoMargin 是 Windows 攝影作品白框工具。第一版以橫向 JPG／PNG 
 
 正式流程為純 C#／.NET＋WinUI 3，不依賴 Python、WebView 或背景服務。
 
-專案用途、操作流程、模組與限制見 [專案說明](docs/PROJECT-OVERVIEW.md)。
-
 ## 0.0.4 更新摘要
 
 - 恢復相機資訊設定，以純文字顯示有效 EXIF 與來源；支援 GH5 RW2 逐欄確認補入，保留 JPG／PNG 作品與手動資訊。
@@ -20,7 +18,7 @@ PhotoMargin 是 Windows 攝影作品白框工具。第一版以橫向 JPG／PNG 
 
 可攜版使用執行檔旁的 **Data**，不受捷徑工作目錄影響；無寫入權限或封裝部署時使用 `%LOCALAPPDATA%/PhotoMargin/Data`。資料位置在每次執行開始時固定，單次保存失敗不會換位置。Data 使用 `settings.json`、`presets.json` 與最近五組 `Backups`；第一次啟動才從舊 `%LOCALAPPDATA%/PhotoMargin/settings.json` 遷移，原檔保留。
 
-一般設定提供「資料位置／開啟資料夾／匯出設定集／匯入設定集」。ZIP 只含 manifest、可攜設定與完整八組預設／刪除狀態，不含本機路徑、照片／RAW、作品紀錄、備份或未儲存草稿。匯入先驗證、確認及備份，再成對取代；目前作品與手動資訊維持。色彩模式的唯一入口為「跟隨系統／淺色／深色」下拉選單。詳見 [Data 與設定集說明](docs/DATA-SETTINGS-20261020.md)。
+一般設定提供「資料位置／開啟資料夾／匯出設定集／匯入設定集」。ZIP 只含 manifest、可攜設定與完整八組預設／刪除狀態，不含本機路徑、照片／RAW、作品紀錄、備份或未儲存草稿。匯入先驗證、確認及備份，再成對取代；目前作品與手動資訊維持。色彩模式的唯一入口為「跟隨系統／淺色／深色」下拉選單。
 
 更新時請先關閉舊版；發布 ZIP 不含個人 Data，直接覆蓋程式檔案時保留原 Data，勿刪除。新資料檔使用 `schemaVersion: 1`，內部偏好版本 10，程式版本為 0.0.4。
 
@@ -57,7 +55,7 @@ PhotoMargin 是 Windows 攝影作品白框工具。第一版以橫向 JPG／PNG 
 
 主畫面的 Reload 先確認手動資訊覆蓋範圍，並保留已確認補入的 RAW 欄位；相機頁的「重新讀取 RAW 檔 EXIF」另行讀取與確認。「還原為 JPG 原本 EXIF」（PNG 會顯示 PNG）則在確認後還原作品照片的 EXIF 快照，清除 RAW 關聯及手動修改，不改照片像素、版面或輸出設定；取消不變更。已套用的 RAW 值與來源保存成獨立快照，RAW 檔移走後仍可預覽及匯出。重啟不自動開照片；重新選擇同一路徑、長度及最後寫入時間相符的作品時還原其快照。更換作品則清除前張 RAW 關聯與補入內容，避免混用。RAW 快照在格式 9 加入，本次匯出偏好使用格式 **10**、接受既有格式 2–9，不重設版面預設；目前應用程式版本為 0.0.4。
 
-沿用 MetadataExtractor 2.9.3（Apache-2.0）及既有部署，不新增套件、外部程式、Python 或 RAW 顯影依賴。測試、實檔結果與限制見 [RAW 資訊功能紀錄](docs/UI-RAW-INFORMATION-20261017.md)。
+沿用 MetadataExtractor 2.9.3（Apache-2.0）及既有部署，不新增套件、外部程式、Python 或 RAW 顯影依賴。
 
 ## 內建預設模板參數
 
@@ -103,7 +101,7 @@ PhotoMargin 是 Windows 攝影作品白框工具。第一版以橫向 JPG／PNG 
 - 鏡頭預設 16px、下限 8px，不加入自動縮字；保留既有有效字級與安全溢出處理。
 - 加強設定讀取失敗防覆寫、預設選取同步，並移除相機資訊設定子頁；主畫面 EXIF 編輯與 Reload 保留。
 
-版面資料延續格式 8 的八組結構，新增 RAW 快照後為格式 9，加入獨立匯出偏好後設定格式為 **10**，接受舊格式 2–9、保留既有尺寸及 JPG 品質；內建模板修訂仍為 **2**，目前應用程式版本為 **0.0.4**。更新時先關閉舊版，避免舊程序保存過期快照。詳見 [匯出功能與驗證](docs/EXPORT-20261020.md) 與 [內建配置修復紀錄](docs/UI-BUILTIN-FIX-20261017.md)。
+版面資料延續格式 8 的八組結構，新增 RAW 快照後為格式 9，加入獨立匯出偏好後設定格式為 **10**，接受舊格式 2–9、保留既有尺寸及 JPG 品質；內建模板修訂仍為 **2**，目前應用程式版本為 **0.0.4**。更新時先關閉舊版，避免舊程序保存過期快照。
 
 ## 系統與工具版本
 
@@ -112,7 +110,7 @@ PhotoMargin 是 Windows 攝影作品白框工具。第一版以橫向 JPG／PNG 
 - Windows App SDK 2.5.1，self-contained unpackaged 部署。
 - Magick.NET-Q8-x64 14.16.0、MetadataExtractor 2.9.3。
 
-套件版本集中鎖定於 `Directory.Packages.props`。影像套件的選型與授權記錄見 `docs/ARCHITECTURE.md`。
+套件版本集中鎖定於 `Directory.Packages.props`。
 
 ## 建置與執行
 
@@ -136,8 +134,6 @@ dotnet test .\PhotoMargin.sln -c Debug
 
 `PhotoMargin.sln` 與 `PhotoMargin.slnx` 均包含 Core、Imaging 及 App.LogicTests；使用任一方案都會執行完整的三個測試專案。
 
-設定讀取失敗防覆寫與另存選取同步的實作／驗證見 [設定保護修正紀錄](docs/SETTINGS-RECOVERY-20261017.md)。
-
 另包含直接連結正式 ViewModel／保存服務的邏輯測試，覆蓋預覽失敗後恢復、保存錯誤、規則保存／刪除重試、匯出部分成功、關閉時待寫設定、多個儲存實例及小數逗號地區。來源防覆寫測試包含 NTFS junction 與 hard link，測試只使用自行產生的圖片。
 
 發布失敗與替換回復測試（隔離測試目錄、模擬建置結果，不動正式發布包）：
@@ -155,9 +151,9 @@ dotnet build .\src\PhotoMargin.App\PhotoMargin.App.csproj -c Debug
 
 此檢查使用獨立設定檔與照片，在實際 WinUI 視窗驗證 Reload 確認／取消／失敗、EXIF 日期時間及缺值回退、規則管理與直達導覽、搜尋、主題、資料保留、字級及尺寸綁定、設定保存與舊版遷移。另實際匯出 JPG，確認正方形尺寸、移除 EXIF、來源未變與輔助線不進入成品。結果寫入同目錄 `ui-regression-result.json`，另產生實際 PNG 畫面。Release 不包含此測試入口。
 
-版面預設的隔離 WinUI 測試提供 `--verify-presets`、`--verify-presets-restore`；八組配置提供 `--verify-aspects`、`--verify-aspects-restore`；底部定位使用 `--verify-bottom-margins`；新內建表與鏡頭字級使用 `--verify-builtin-lens`、`--verify-builtin-lens-restore`。設定格式 8 接受 2–7，revision 0 內建資料只升級未修改的配置。修復版的內建 revision 2 不再依賴 JSON 格式版本：revision 1 的異動內容先完整另存為自訂備份，再更新內建八組表，後續啟動不重複備份／覆寫。自訂預設及手動作品保留；測試使用 `--verify-builtin-update`、`--verify-builtin-update-restore`。舊版雙重裁切遷移規則維持，仍不自動啟用 5:4。格式 4 以上的空清單不重建。見 [新內建預設與鏡頭字級交付紀錄](docs/UI-BUILTIN-LENS-20261017.md) 與 [既有內建資料修復](docs/UI-BUILTIN-FIX-20261017.md)。
+版面預設的隔離 WinUI 測試提供 `--verify-presets`、`--verify-presets-restore`；八組配置提供 `--verify-aspects`、`--verify-aspects-restore`；底部定位使用 `--verify-bottom-margins`；新內建表與鏡頭字級使用 `--verify-builtin-lens`、`--verify-builtin-lens-restore`。設定格式 8 接受 2–7，revision 0 內建資料只升級未修改的配置。修復版的內建 revision 2 不再依賴 JSON 格式版本：revision 1 的異動內容先完整另存為自訂備份，再更新內建八組表，後續啟動不重複備份／覆寫。自訂預設及手動作品保留；測試使用 `--verify-builtin-update`、`--verify-builtin-update-restore`。舊版雙重裁切遷移規則維持，仍不自動啟用 5:4。格式 4 以上的空清單不重建。
 
-另檢查預設／較窄視窗、原生捲軸展開時不遮住控制項、固定操作區、正方形預覽、原生時間選擇器完整顯示，以及設定側欄的收合／展開。DPI 與實際驗證範圍見 [本次交付紀錄](docs/UI-FIGMA-20261015.md)。
+另檢查預設／較窄視窗、原生捲軸展開時不遮住控制項、固定操作區、正方形預覽、原生時間選擇器完整顯示，以及設定側欄的收合／展開。
 
 重新建立範例成品：
 
@@ -182,11 +178,11 @@ dotnet run --project .\tools\PhotoMargin.SampleGenerator\PhotoMargin.SampleGener
 
 發布腳本先在獨立 staging 目錄完成建置、檢查 EXE 並壓縮，成功後才替換正式輸出。上一版保留為 `PhotoMargin-win-x64.previous-<id>` 及同名 ZIP；替換失敗會嘗試回復，不先刪除上一版。
 
-2026-10-16 邏輯修復及驗證見 [Bug 修復紀錄](docs/BUGFIX-20261016.md)，修復版執行包為 `artifacts/PhotoMargin-bugfix-win-x64.zip`。
+2026-10-16 邏輯修復版執行包為 `artifacts/PhotoMargin-bugfix-win-x64.zip`。
 
 本次 Figma 版另交付 `artifacts/PhotoMargin-figma-win-x64/` 及同名 ZIP，未覆寫既有發布包。執行時必須保留整個資料夾，不能只複製 EXE。
 
-後續未載入畫面更新版位於 `artifacts/PhotoMargin-empty-state-win-x64/` 及同名 ZIP，調整與驗證見 [未載入介面紀錄](docs/UI-EMPTY-STATE-20261015.md)。
+後續未載入畫面更新版位於 `artifacts/PhotoMargin-empty-state-win-x64/` 及同名 ZIP。
 
 ## 已知範圍
 
